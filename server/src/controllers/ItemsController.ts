@@ -181,6 +181,8 @@ export namespace ItemsController {
       similar: await similar(item, user),
       folders: await VideoDetails.ancestors(item),
       edited: { details: !!item.editedAt, thumbnail: item.customArtwork },
+      playAllTracks: item.playAllTracks,
+      playAllTracksDefault: (await Library.findByPk(item.libraryId, { attributes: ["playAllTracks"] }))?.playAllTracks ?? false,
       onList: await Watchlist.contains(user.id, item.id),
     };
     return c.json(detail);
@@ -357,6 +359,25 @@ export namespace ItemsController {
     } catch (error) {
       return c.json({ message: errorMessage(error) }, 400);
     }
+  });
+
+  /**
+   * @swagger
+   * /api/items/{id}/play-all-tracks:
+   *   put:
+   *     summary: Whether a movie, episode or video plays every audio track mixed together. Body
+   *       `{ "playAllTracks": true }`; `null` goes back to the library's setting.
+   */
+  router.put("/:id/play-all-tracks", User.$middleware({ permissions: ["LIBRARY_MANAGE"] }), async (c) => {
+    const item = await findVisible(c.get("user")!, Number(c.req.param("id")));
+    if (!item || !isPlayable(item.type)) return c.json({ message: "Only movies, episodes and videos have audio tracks." }, 404);
+    const body = await readJson<{ playAllTracks: boolean | null }>(c);
+    if (!body || (body.playAllTracks !== null && typeof body.playAllTracks !== "boolean")) {
+      return c.json({ message: "Send `playAllTracks` as true, false, or null for the library's setting." }, 400);
+    }
+    item.playAllTracks = body.playAllTracks;
+    await item.save();
+    return c.body(null, 204);
   });
 
   //#region Editing videos, photos and folders

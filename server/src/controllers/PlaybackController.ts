@@ -1,9 +1,9 @@
 import fsp from "node:fs/promises";
 import { type Context, Hono } from "hono";
-import type { AudioOption, DeviceCapabilities, HardwareAcceleration as Kind, PlaybackInfo, PlaybackSettings, StartPlaybackRequest, SubtitleOption, TrickplayInfo } from "@shared/playback.ts";
+import { ALL_TRACKS, type AudioOption, type DeviceCapabilities, type HardwareAcceleration as Kind, type PlaybackInfo, type PlaybackSettings, type StartPlaybackRequest, type SubtitleOption, type TrickplayInfo } from "@shared/playback.ts";
 import { type AudioTrack, isPlayable, type SubtitleTrack } from "@shared/media.ts";
 import { languageName } from "@shared/languages.ts";
-import { MediaFile, MediaItem, User } from "../models/index.ts";
+import { Library, MediaFile, MediaItem, User } from "../models/index.ts";
 import Visibility from "../library/Visibility.ts";
 import HardwareAcceleration from "../media/HardwareAcceleration.ts";
 import PlaybackDecider from "../media/PlaybackDecider.ts";
@@ -31,14 +31,19 @@ export namespace PlaybackController {
     return channels === 1 ? "Mono" : channels === 2 ? "Stereo" : channels === 6 ? "5.1" : channels === 8 ? "7.1" : `${channels} channels`;
   }
 
-  function audioOptions(tracks: AudioTrack[]): AudioOption[] {
-    return tracks.map((t, i) => ({
+  function audioOptions(tracks: AudioTrack[], playAll: boolean): AudioOption[] {
+    const options = tracks.map((t, i) => ({
       index: t.index,
       label: [t.title ?? languageName(t.language) ?? `Track ${i + 1}`, channelLabel(t.channels)].join(" · "),
       language: t.language,
       detail: `${PlaybackDecider.codecName(t.codec)}${t.title && t.language ? ` · ${languageName(t.language)}` : ""}`,
-      isDefault: t.isDefault,
+      isDefault: !playAll && t.isDefault,
     }));
+    if (tracks.length < 2) return options;
+    // Named after its tracks when they're short, like "Game + Mic"
+    const names = tracks.map((t, i) => t.title ?? languageName(t.language) ?? `Track ${i + 1}`);
+    const detail = names.join(" + ");
+    return [...options, { index: ALL_TRACKS, label: "All tracks", language: null, detail: detail.length <= 60 ? detail : `${tracks.length} tracks mixed together`, isDefault: playAll }];
   }
 
   function subtitleOptions(tracks: SubtitleTrack[], token: string): SubtitleOption[] {
@@ -98,10 +103,12 @@ export namespace PlaybackController {
     const quality = body.quality && ["original", "auto", ...Object.keys(PlaybackDecider.QUALITY)].includes(body.quality) ? body.quality : "original";
     const settings = await HardwareAcceleration.settings();
     const isRemote = Network.isRemote(c);
+    // Without a picked track, the title's setting decides, then its library's
+    const playAll = item.playAllTracks ?? (await Library.findByPk(item.libraryId, { attributes: ["playAllTracks"] }))?.playAllTracks ?? false;
     const request: PlaybackDecider.Request = {
       capabilities: body.capabilities,
       quality,
-      audioIndex: typeof body.audioIndex === "number" ? body.audioIndex : null,
+      audioIndex: typeof body.audioIndex === "number" ? body.audioIndex : playAll ? ALL_TRACKS : null,
       subtitleIndex: typeof body.subtitleIndex === "number" ? body.subtitleIndex : null,
       isRemote,
     };
@@ -181,10 +188,10 @@ export namespace PlaybackController {
       startOffset,
       duration: file.duration ?? 0,
       fileId: file.id,
-      audioIndex: decision.audio?.index ?? null,
+      audioIndex: decision.audio?.mix ? ALL_TRACKS : decision.audio?.index ?? null,
       subtitleIndex: typeof body.subtitleIndex === "number" ? body.subtitleIndex : null,
       quality,
-      audio: audioOptions(file.audio),
+      audio: audioOptions(file.audio, playAll),
       subtitles: subtitleOptions(file.allSubtitles(), token),
       reasons: decision.reasons,
       video: {
@@ -197,7 +204,9 @@ export namespace PlaybackController {
         bitrate: decision.video.action === "convert" ? decision.video.bitrate : file.bitrate,
         ladder: decision.video.ladder,
       },
-      audioStream: decision.audio ? { codec: decision.audio.codec, source: file.audio.find((a) => a.index === decision.audio!.index)?.codec ?? "unknown", action: decision.audio.action, channels: decision.audio.channels } : null,
+      audioStream: decision.audio
+        ? { codec: decision.audio.codec, source: file.audio.find((a) => a.index === decision.audio!.index)?.codec ?? "unknown", action: decision.audio.action, channels: decision.audio.channels, mixed: decision.audio.mix?.length ?? 0 }
+        : null,
       isRemote,
       trickplay: await trickplayInfo(file, token, settings.seekThumbnails),
       streamBase: `/api/playback/stream/${token}`,

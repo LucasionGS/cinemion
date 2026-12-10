@@ -93,7 +93,8 @@ export namespace ActivePlayback {
       parts.push(`${target}${hardware !== "none" ? ` with ${HARDWARE_NAMES[hardware]}` : ""}${video.toneMap ? ", HDR to SDR" : ""}`);
     }
 
-    if (audio) {
+    if (audio?.mix) parts.push(`${audio.mix.length} tracks mixed → AAC ${channels(audio.channels)}`);
+    else if (audio) {
       const source = file.audio.find((a) => a.index === audio.index);
       const sourceName = name(source?.codec ?? audio.codec);
       parts.push(audio.action === "copy" ? `${sourceName} ${channels(source?.channels ?? audio.channels)}` : `${sourceName} → AAC ${channels(audio.channels)}`);

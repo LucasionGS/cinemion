@@ -397,7 +397,17 @@ export namespace TranscodeSession {
       });
     }
 
-    if (audio) {
+    if (audio?.mix) {
+      // Every track summed at full volume: they're parts of one recording (game sound and microphone), so dividing
+      // by the number of tracks like amix does by default would only make it quieter. Every quality gets a copy
+      const copies = ladder ? rungs.length : 1;
+      const labels = Array.from({ length: copies }, (_, i) => `[a${i}]`).join("");
+      const inputs = audio.mix.map((index) => `[0:${index}]`).join("");
+      output.push("-filter_complex", `${inputs}amix=inputs=${audio.mix.length}:duration=longest:normalize=0${copies > 1 ? `,asplit=${copies}` : ""}${labels}`);
+      for (let i = 0; i < copies; i++) output.push("-map", `[a${i}]`);
+      output.push("-c:a", "aac", "-ac", String(audio.channels), "-b:a", audio.channels > 2 ? "384k" : "192k");
+    }
+    else if (audio) {
       // Every quality carries its own copy of the sound
       for (let i = 0; i < (ladder ? rungs.length : 1); i++) output.push("-map", `0:${audio.index}`);
       if (audio.action === "copy") output.push("-c:a", "copy");

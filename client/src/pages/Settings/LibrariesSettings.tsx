@@ -13,6 +13,7 @@ import SegmentedControl from "../../components/SegmentedControl/SegmentedControl
 import FolderBrowser from "../../components/FolderBrowser/FolderBrowser.tsx";
 import Dialog, { ConfirmDialog } from "../../components/Dialog/Dialog.tsx";
 import Spinner from "../../components/Spinner/Spinner.tsx";
+import Switch from "../../components/Switch/Switch.tsx";
 import LibraryIcon from "../../components/LibraryIcon/LibraryIcon.tsx";
 import UploadDialog from "../../components/UploadDialog/UploadDialog.tsx";
 import { uploads } from "../../lib/Uploads.ts";
@@ -232,7 +233,22 @@ function librarySummary(library: LibraryInfo) {
   if (library.type !== "movies" && library.type !== "shows") {
     parts.push(library.defaultRating ? t("libraries.row.rated", { rating: library.defaultRating }) : t("libraries.row.unrated"));
   }
+  if (library.playAllTracks) parts.push(t("libraries.row.allTracks"));
   return parts.join(t("common.dotSeparator"));
+}
+
+/**
+ * Whether a library of `type` holds videos, which can have several audio tracks.
+ */
+function hasVideos(type: LibraryType) {
+  return type === "movies" || type === "shows" || type === "videos" || type === "clips";
+}
+
+/**
+ * Whether videos play every audio track mixed together by default, for libraries with videos.
+ */
+function PlayAllTracksSwitch(props: { checked: boolean; onChange: (checked: boolean) => void }) {
+  return <Switch label={t("libraries.allTracks.label")} description={t("libraries.allTracks.description")} checked={props.checked} onChange={props.onChange} />;
 }
 
 /**
@@ -262,6 +278,7 @@ function EditLibraryDialog(props: { library: LibraryInfo | null; onClose: () => 
   const { library, onClose, onSaved } = props;
   const [name, setName] = useState("");
   const [rating, setRating] = useState("");
+  const [playAllTracks, setPlayAllTracks] = useState(false);
   const [paths, setPaths] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
 
@@ -269,6 +286,7 @@ function EditLibraryDialog(props: { library: LibraryInfo | null; onClose: () => 
     if (!library) return;
     setName(library.name);
     setRating(library.defaultRating ?? "");
+    setPlayAllTracks(library.playAllTracks);
     setPaths(library.paths);
   }, [library?.id]);
 
@@ -276,7 +294,12 @@ function EditLibraryDialog(props: { library: LibraryInfo | null; onClose: () => 
     if (!library) return;
     setSaving(true);
     try {
-      await LibrariesApi.update(library.id, { name, paths, ...(library.type !== "movies" && library.type !== "shows" ? { defaultRating: rating || null } : {}) });
+      await LibrariesApi.update(library.id, {
+        name,
+        paths,
+        ...(library.type !== "movies" && library.type !== "shows" ? { defaultRating: rating || null } : {}),
+        ...(hasVideos(library.type) ? { playAllTracks } : {}),
+      });
       toasts.success(t("libraries.edit.saved"));
       onSaved();
       onClose();
@@ -300,6 +323,7 @@ function EditLibraryDialog(props: { library: LibraryInfo | null; onClose: () => 
     >
       <TextField label={t("libraries.form.name")} value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
       {library && library.type !== "movies" && library.type !== "shows" && <DefaultRatingSelect value={rating} onChange={setRating} type={library.type} />}
+      {library && hasVideos(library.type) && <PlayAllTracksSwitch checked={playAllTracks} onChange={setPlayAllTracks} />}
       <FolderBrowser selected={paths} onSelect={(path) => setPaths([...paths, path])} />
       <div className="cn-settings__badges">
         {paths.length === 0 && <span className="cn-settings__row-text"><span>{t("libraries.form.noFolders", { button: t("folderBrowser.useFolder") })}</span></span>}
@@ -345,6 +369,7 @@ function AddLibraryDialog(props: { open: boolean; onOpenChange: (open: boolean) 
   const [nameEdited, setNameEdited] = useState(false);
   const [paths, setPaths] = useState<string[]>([]);
   const [rating, setRating] = useState("");
+  const [playAllTracks, setPlayAllTracks] = useState(false);
   const [saving, setSaving] = useState(false);
   const description = TYPE_DESCRIPTIONS[type];
 
@@ -355,12 +380,19 @@ function AddLibraryDialog(props: { open: boolean; onOpenChange: (open: boolean) 
     setNameEdited(false);
     setPaths([]);
     setRating("");
+    setPlayAllTracks(false);
   }, [open]);
 
   async function add() {
     setSaving(true);
     try {
-      await LibrariesApi.create({ name, type, paths, defaultRating: type !== "movies" && type !== "shows" ? rating || null : undefined });
+      await LibrariesApi.create({
+        name,
+        type,
+        paths,
+        defaultRating: type !== "movies" && type !== "shows" ? rating || null : undefined,
+        playAllTracks: hasVideos(type) ? playAllTracks : undefined,
+      });
       toasts.success(t("libraries.add.added", { name: name.trim() }), t("libraries.add.scanning"));
       onAdded();
       onOpenChange(false);
@@ -403,6 +435,7 @@ function AddLibraryDialog(props: { open: boolean; onOpenChange: (open: boolean) 
           <DefaultRatingSelect value={rating} onChange={setRating} type={type} />
         </>
       )}
+      {hasVideos(type) && <PlayAllTracksSwitch checked={playAllTracks} onChange={setPlayAllTracks} />}
       <FolderBrowser selected={paths} onSelect={(path) => setPaths([...paths, path])} />
       <div className="cn-settings__badges">
         {paths.length === 0 && <span className="cn-settings__row-text"><span>{t("libraries.form.noFolders", { button: t("folderBrowser.useFolder") })}</span></span>}

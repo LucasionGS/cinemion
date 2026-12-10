@@ -249,6 +249,12 @@ export interface ItemDetail extends ItemSummary {
    */
   edited: { details: boolean; thumbnail: boolean };
   /**
+   * Movies, episodes and videos: play every audio track mixed together instead of one at a time. `null` = use the
+   * library's setting, which is `playAllTracksDefault`.
+   */
+  playAllTracks: boolean | null;
+  playAllTracksDefault: boolean;
+  /**
    * Whether it's on the profile's "My list".
    */
   onList: boolean;

@@ -39,13 +39,20 @@ export interface QualityRung {
   bitrate: number;
 }
 
+/**
+ * The `audioIndex` that plays every audio track of a file mixed together, like a recording's game sound and
+ * microphone.
+ */
+export const ALL_TRACKS = -1;
+
 export interface StartPlaybackRequest {
   /**
    * Which version of a movie. Default is the best one.
    */
   fileId?: number;
   /**
-   * Audio stream index from `MediaFileInfo.audio`. Default is the file's default track.
+   * Audio stream index from `MediaFileInfo.audio`, or `ALL_TRACKS` to mix them all. Default is the file's default
+   * track, or all of them when the title or its library is set to play all tracks.
    */
   audioIndex?: number;
   /**
@@ -108,6 +115,9 @@ export interface SubtitleOption {
 }
 
 export interface AudioOption {
+  /**
+   * Stream index, or `ALL_TRACKS` for the option that mixes every track.
+   */
   index: number;
   label: string;
   language: string | null;
@@ -180,7 +190,10 @@ export interface PlaybackInfo {
      */
     ladder: QualityRung[] | null;
   };
-  audioStream: { codec: string; source: string; action: "copy" | "convert"; channels: number } | null;
+  /**
+   * `mixed` = how many tracks are mixed together, `0` for one track.
+   */
+  audioStream: { codec: string; source: string; action: "copy" | "convert"; channels: number; mixed: number } | null;
   /**
    * The server sees this device as outside the home network.
    */

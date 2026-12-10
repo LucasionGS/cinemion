@@ -124,6 +124,11 @@ export interface LibraryInfo {
    */
   defaultRating: string | null;
   /**
+   * Libraries with videos: play every audio track mixed together by default, instead of one at a time. Titles can
+   * override it with `ItemDetail.playAllTracks`.
+   */
+  playAllTracks: boolean;
+  /**
    * The running scan, or `null` when idle.
    */
   scan: TaskInfo | null;
@@ -142,12 +147,17 @@ export interface CreateLibraryRequest {
    * Videos, Music, Books, Photos and Clips libraries only. See `LibraryInfo.defaultRating`.
    */
   defaultRating?: string | null;
+  /**
+   * Libraries with videos only. See `LibraryInfo.playAllTracks`.
+   */
+  playAllTracks?: boolean;
 }
 
 export interface UpdateLibraryRequest {
   name?: string;
   paths?: string[];
   defaultRating?: string | null;
+  playAllTracks?: boolean;
 }
 
 //#endregion

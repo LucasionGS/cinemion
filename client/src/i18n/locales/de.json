@@ -427,7 +427,14 @@
       "forced": "Erzwungen",
       "picture": "Bild",
       "mono": "Mono",
-      "stereo": "Stereo"
+      "stereo": "Stereo",
+      "allTracks": "Alle Spuren zusammen",
+      "audioDefault": "Standardton",
+      "audioDefaultDescription": "Für alle, die diesen Titel abspielen.",
+      "audioDefaultLibraryOne": "Einstellung der Mediathek (eine Spur)",
+      "audioDefaultLibraryAll": "Einstellung der Mediathek (alle Spuren)",
+      "audioDefaultOne": "Eine Spur",
+      "audioDefaultAll": "Alle Spuren zusammen"
     },
     "cast": {
       "title": "Besetzung & Team",
@@ -664,11 +671,13 @@
       "version": "Version {number}",
       "versionHeight": "Version {number} · {height}p",
       "noAudio": "Diese Datei hat keine anderen Tonspuren.",
+      "allTracks": "Alle Spuren",
       "sectionQuality": "Qualität",
       "sectionVersion": "Version",
       "searchOnline": "Online suchen",
       "audio": "{codec} {channels}",
       "audioConverted": "{from} → {to} {channels}",
+      "audioMixed": "{tracks} Spuren gemischt → {to} {channels}",
       "bitrate": "{mbps} Mbit/s",
       "channels": {
         "mono": "Mono",
@@ -2453,7 +2462,8 @@
       "scanned": "durchsucht {ago}",
       "notScanned": "noch nicht durchsucht",
       "rated": "Freigabe {rating}",
-      "unrated": "ohne Freigabe"
+      "unrated": "ohne Freigabe",
+      "allTracks": "spielt alle Tonspuren"
     },
     "scanNow": "Jetzt durchsuchen",
     "scanFailed": "Der Scan konnte nicht gestartet werden",
@@ -2568,6 +2578,10 @@
         "description": "Profile mit Altersgrenze sehen nur Bücher, deren Freigabe darunter liegt. Wähle „{rating}“, damit alle lesen und zuhören können."
       },
       "none": "Keine: vor Profilen mit Altersgrenze verbergen"
+    },
+    "allTracks": {
+      "label": "Alle Tonspuren zusammen abspielen",
+      "description": "Mischt alle Tonspuren eines Videos zu einer, etwa Spielsound und Mikrofon einer Aufnahme. Titel können das für sich ändern."
     },
     "edit": {
       "title": "{name} bearbeiten",
@@ -3395,6 +3409,7 @@
     "onlyMoviesEpisodesAndVideos_ba8e30": "Nur Filme, Folgen und Videos lassen sich abspielen.",
     "onlyMoviesEpisodesAndVideos_cf1ddc": "Nur Filme, Folgen und Videos lassen sich herunterladen.",
     "onlyMoviesEpisodesAndVideos_db09eb": "Nur Filme, Folgen und Videos haben einen Fortschritt.",
+    "onlyMoviesEpisodesAndVideos_f52ba6": "Nur Filme, Folgen und Videos haben Tonspuren.",
     "onlyMoviesShowsAndVideos_7e5e26": "Nur Filme, Serien und Videos können auf deine Liste.",
     "onlyMoviesShowsSeasonsEpisodes_3d2986": "Nur Filme, Serien, Staffeln, Folgen und Videos lassen sich löschen.",
     "onlyShowsHaveMissingEpisodes_f63c82": "Nur Serien haben fehlende Folgen.",
@@ -3469,6 +3484,7 @@
     "sendANewTitleOr_e9f4d0": "Schick einen neuen Titel oder ein online gefundenes Spiel zum Zuordnen.",
     "sendAPictureOrFor_a4df0f": "Schick ein Bild oder bei einem Video die zu nutzende Stelle: { \"time\": 12.5 }.",
     "sendEnabledAsTrueOr_acfd2b": "Schick `enabled` als true oder false.",
+    "sendPlayalltracksAsTrueFalse_8243ed": "Sende `playAllTracks` als true, false oder null für die Einstellung der Mediathek.",
     "sendTheBackupFileAs_8a8eab": "Schick die Backup-Datei als Body der Anfrage.",
     "sendTheFullListOf_23809f": "Schick die vollständige Liste der Pfadzuordnungen.",
     "sendThePictureAsA_b1e8ba": "Schick das Bild als Feld „file“ in einem Multipart-Formular.",

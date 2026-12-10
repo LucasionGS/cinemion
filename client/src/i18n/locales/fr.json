@@ -443,7 +443,14 @@
       "forced": "Forcés",
       "picture": "Image",
       "mono": "Mono",
-      "stereo": "Stéréo"
+      "stereo": "Stéréo",
+      "allTracks": "Toutes les pistes ensemble",
+      "audioDefault": "Audio par défaut",
+      "audioDefaultDescription": "Pour tous ceux qui lisent ce titre.",
+      "audioDefaultLibraryOne": "Réglage de la bibliothèque (une piste)",
+      "audioDefaultLibraryAll": "Réglage de la bibliothèque (toutes les pistes)",
+      "audioDefaultOne": "Une piste",
+      "audioDefaultAll": "Toutes les pistes ensemble"
     },
     "cast": {
       "title": "Casting et équipe",
@@ -688,11 +695,13 @@
       "version": "Version {number}",
       "versionHeight": "Version {number} · {height}p",
       "noAudio": "Ce fichier n'a pas d'autre piste audio.",
+      "allTracks": "Toutes les pistes",
       "sectionQuality": "Qualité",
       "sectionVersion": "Version",
       "searchOnline": "Chercher en ligne",
       "audio": "{codec} {channels}",
       "audioConverted": "{from} → {to} {channels}",
+      "audioMixed": "{tracks} pistes mélangées → {to} {channels}",
       "bitrate": "{mbps} Mbit/s",
       "channels": {
         "mono": "mono",
@@ -2530,7 +2539,8 @@
       "scanned": "analysée {ago}",
       "notScanned": "pas encore analysée",
       "rated": "classée {rating}",
-      "unrated": "non classée"
+      "unrated": "non classée",
+      "allTracks": "lit toutes les pistes audio"
     },
     "scanNow": "Analyser",
     "scanFailed": "Impossible de lancer l'analyse",
@@ -2653,6 +2663,10 @@
         "description": "Les profils avec une limite d'âge ne voient que les livres dans cette limite. Choisis « {rating} » pour que tout le monde puisse lire et écouter."
       },
       "none": "Aucune : les cacher aux profils avec limite d'âge"
+    },
+    "allTracks": {
+      "label": "Lire toutes les pistes audio ensemble",
+      "description": "Mélange toutes les pistes audio d’une vidéo en une seule, comme le son du jeu et le micro d’un enregistrement. Chaque titre peut le changer."
     },
     "edit": {
       "title": "Modifier {name}",
@@ -3515,6 +3529,7 @@
     "onlyMoviesEpisodesAndVideos_ba8e30": "Seuls les films, épisodes et vidéos peuvent être lus.",
     "onlyMoviesEpisodesAndVideos_cf1ddc": "Seuls les films, épisodes et vidéos peuvent être téléchargés.",
     "onlyMoviesEpisodesAndVideos_db09eb": "Seuls les films, épisodes et vidéos ont une progression.",
+    "onlyMoviesEpisodesAndVideos_f52ba6": "Seuls les films, les épisodes et les vidéos ont des pistes audio.",
     "onlyMoviesShowsAndVideos_7e5e26": "Seuls les films, séries et vidéos peuvent aller dans ta liste.",
     "onlyMoviesShowsSeasonsEpisodes_3d2986": "Seuls les films, séries, saisons, épisodes et vidéos peuvent être supprimés.",
     "onlyShowsHaveMissingEpisodes_f63c82": "Seules les séries ont des épisodes manquants.",
@@ -3589,6 +3604,7 @@
     "sendANewTitleOr_e9f4d0": "Envoie un nouveau titre, ou un jeu trouvé en ligne à associer.",
     "sendAPictureOrFor_a4df0f": "Envoie une image, ou pour une vidéo le moment à utiliser : { \"time\": 12.5 }.",
     "sendEnabledAsTrueOr_acfd2b": "Envoie `enabled` à true ou false.",
+    "sendPlayalltracksAsTrueFalse_8243ed": "Envoie `playAllTracks` à true, false, ou null pour le réglage de la bibliothèque.",
     "sendTheBackupFileAs_8a8eab": "Envoie le fichier de sauvegarde comme corps de la requête.",
     "sendTheFullListOf_23809f": "Envoie la liste complète des correspondances de chemins.",
     "sendThePictureAsA_b1e8ba": "Envoie l'image dans un champ « file » d'un formulaire multipart.",

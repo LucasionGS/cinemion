@@ -1,5 +1,5 @@
 import type { MediaFileInfo } from "@shared/media.ts";
-import type { DeviceCapabilities, PlaybackMode, PlaybackSettings, QualityPreset, QualityRung } from "@shared/playback.ts";
+import { ALL_TRACKS, type DeviceCapabilities, type PlaybackMode, type PlaybackSettings, type QualityPreset, type QualityRung } from "@shared/playback.ts";
 
 /**
  * Picks the cheapest way to play a file on a device: the file as-is, repackaged, or converted.
@@ -9,7 +9,7 @@ export namespace PlaybackDecider {
     capabilities: DeviceCapabilities;
     quality: QualityPreset;
     /**
-     * Audio stream index, or `null` for the file's default track.
+     * Audio stream index, `ALL_TRACKS` to mix every track, or `null` for the file's default track.
      */
     audioIndex: number | null;
     subtitleIndex: number | null;
@@ -49,7 +49,19 @@ export namespace PlaybackDecider {
        */
       ladder: QualityRung[] | null;
     };
-    audio: { index: number; codec: string; action: "copy" | "convert"; channels: number } | null;
+    audio: {
+      /**
+       * Stream index of the track, or of the first one when mixing.
+       */
+      index: number;
+      codec: string;
+      action: "copy" | "convert";
+      channels: number;
+      /**
+       * Stream indexes mixed together, or `null` for one track.
+       */
+      mix: number[] | null;
+    } | null;
     reasons: string[];
   }
 
@@ -133,14 +145,20 @@ export namespace PlaybackDecider {
     const track = (request.audioIndex !== null ? file.audio.find((a) => a.index === request.audioIndex) : null)
       ?? file.audio.find((a) => a.isDefault) ?? file.audio[0] ?? null;
     let audio: Decision["audio"] = null;
-    if (track) {
+    if (request.audioIndex === ALL_TRACKS && file.audio.length > 1) {
+      // Mixing makes a new track, so it's always converted
+      const channels = Math.min(Math.max(...file.audio.map((a) => a.channels)), caps.maxAudioChannels, 6);
+      audio = { index: file.audio[0].index, codec: "aac", action: "convert", channels, mix: file.audio.map((a) => a.index) };
+      reasons.push(`All ${file.audio.length} audio tracks are mixed together into one.`);
+    }
+    else if (track) {
       const playable = caps.audioCodecs.includes(track.codec) && HLS_AUDIO.has(track.codec);
       if (playable) {
-        audio = { index: track.index, codec: track.codec, action: "copy", channels: track.channels };
+        audio = { index: track.index, codec: track.codec, action: "copy", channels: track.channels, mix: null };
       }
       else {
         const channels = Math.min(track.channels, caps.maxAudioChannels, 6);
-        audio = { index: track.index, codec: "aac", action: "convert", channels };
+        audio = { index: track.index, codec: "aac", action: "convert", channels, mix: null };
         reasons.push(`This device can't play ${codecName(track.codec)} audio, so it's converted to AAC${channels > 2 ? ` ${channels === 6 ? "5.1" : `${channels} channel`}` : " stereo"}.`);
       }
     }

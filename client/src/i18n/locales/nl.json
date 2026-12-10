@@ -427,7 +427,14 @@
       "forced": "Geforceerd",
       "picture": "Beeld",
       "mono": "Mono",
-      "stereo": "Stereo"
+      "stereo": "Stereo",
+      "allTracks": "Alle sporen samen",
+      "audioDefault": "Standaardaudio",
+      "audioDefaultDescription": "Voor iedereen die deze titel afspeelt.",
+      "audioDefaultLibraryOne": "Bibliotheekinstelling (één spoor)",
+      "audioDefaultLibraryAll": "Bibliotheekinstelling (alle sporen)",
+      "audioDefaultOne": "Eén spoor",
+      "audioDefaultAll": "Alle sporen samen"
     },
     "cast": {
       "title": "Cast en crew",
@@ -664,11 +671,13 @@
       "version": "Versie {number}",
       "versionHeight": "Versie {number} · {height}p",
       "noAudio": "Dit bestand heeft geen andere audiosporen.",
+      "allTracks": "Alle sporen",
       "sectionQuality": "Kwaliteit",
       "sectionVersion": "Versie",
       "searchOnline": "Online zoeken",
       "audio": "{codec} {channels}",
       "audioConverted": "{from} → {to} {channels}",
+      "audioMixed": "{tracks} sporen gemengd → {to} {channels}",
       "bitrate": "{mbps} Mbps",
       "channels": {
         "mono": "mono",
@@ -2453,7 +2462,8 @@
       "scanned": "doorzocht {ago}",
       "notScanned": "nog niet doorzocht",
       "rated": "klasse {rating}",
-      "unrated": "geen klasse"
+      "unrated": "geen klasse",
+      "allTracks": "speelt alle audiosporen"
     },
     "scanNow": "Nu doorzoeken",
     "scanFailed": "Kon het doorzoeken niet starten",
@@ -2568,6 +2578,10 @@
         "description": "Profielen met een leeftijdsgrens zien alleen boeken die daarbinnen vallen. Kies “{rating}” zodat iedereen kan lezen en luisteren."
       },
       "none": "Geen: verbergen voor profielen met een leeftijdsgrens"
+    },
+    "allTracks": {
+      "label": "Alle audiosporen samen afspelen",
+      "description": "Mengt alle audiosporen van een video tot één, zoals het spelgeluid en de microfoon van een opname. Titels kunnen dit zelf aanpassen."
     },
     "edit": {
       "title": "{name} bewerken",
@@ -3395,6 +3409,7 @@
     "onlyMoviesEpisodesAndVideos_ba8e30": "Alleen films, afleveringen en video's kunnen worden afgespeeld.",
     "onlyMoviesEpisodesAndVideos_cf1ddc": "Alleen films, afleveringen en video's kunnen worden gedownload.",
     "onlyMoviesEpisodesAndVideos_db09eb": "Alleen films, afleveringen en video's hebben voortgang.",
+    "onlyMoviesEpisodesAndVideos_f52ba6": "Alleen films, afleveringen en video's hebben audiosporen.",
     "onlyMoviesShowsAndVideos_7e5e26": "Alleen films, series en video's kunnen op je lijst.",
     "onlyMoviesShowsSeasonsEpisodes_3d2986": "Alleen films, series, seizoenen, afleveringen en video's kunnen worden verwijderd.",
     "onlyShowsHaveMissingEpisodes_f63c82": "Alleen series hebben ontbrekende afleveringen.",
@@ -3469,6 +3484,7 @@
     "sendANewTitleOr_e9f4d0": "Stuur een nieuwe titel, of een online gevonden game om mee te koppelen.",
     "sendAPictureOrFor_a4df0f": "Stuur een afbeelding, of voor een video het moment dat je wilt gebruiken: { \"time\": 12.5 }.",
     "sendEnabledAsTrueOr_acfd2b": "Stuur `enabled` als true of false.",
+    "sendPlayalltracksAsTrueFalse_8243ed": "Stuur `playAllTracks` als true, false of null voor de bibliotheekinstelling.",
     "sendTheBackupFileAs_8a8eab": "Stuur het back-upbestand als body van het verzoek.",
     "sendTheFullListOf_23809f": "Stuur de volledige lijst met padkoppelingen.",
     "sendThePictureAsA_b1e8ba": "Stuur de afbeelding als \"file\"-veld in een multipart-formulier.",

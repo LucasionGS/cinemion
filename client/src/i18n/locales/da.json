@@ -427,7 +427,14 @@
       "forced": "Tvungne",
       "picture": "Billede",
       "mono": "Mono",
-      "stereo": "Stereo"
+      "stereo": "Stereo",
+      "allTracks": "Alle spor samtidig",
+      "audioDefault": "Standardlyd",
+      "audioDefaultDescription": "For alle, der afspiller denne titel.",
+      "audioDefaultLibraryOne": "Bibliotekets indstilling (ét spor)",
+      "audioDefaultLibraryAll": "Bibliotekets indstilling (alle spor)",
+      "audioDefaultOne": "Ét spor",
+      "audioDefaultAll": "Alle spor samtidig"
     },
     "cast": {
       "title": "Medvirkende og hold",
@@ -664,11 +671,13 @@
       "version": "Version {number}",
       "versionHeight": "Version {number} · {height}p",
       "noAudio": "Filen har ingen andre lydspor.",
+      "allTracks": "Alle spor",
       "sectionQuality": "Kvalitet",
       "sectionVersion": "Version",
       "searchOnline": "Søg online",
       "audio": "{codec} {channels}",
       "audioConverted": "{from} → {to} {channels}",
+      "audioMixed": "{tracks} spor blandet → {to} {channels}",
       "bitrate": "{mbps} Mbit/s",
       "channels": {
         "mono": "mono",
@@ -2453,7 +2462,8 @@
       "scanned": "gennemgået {ago}",
       "notScanned": "ikke gennemgået endnu",
       "rated": "aldersgrænse {rating}",
-      "unrated": "uden aldersgrænse"
+      "unrated": "uden aldersgrænse",
+      "allTracks": "afspiller alle lydspor"
     },
     "scanNow": "Gennemgå nu",
     "scanFailed": "Kunne ikke starte gennemgangen",
@@ -2568,6 +2578,10 @@
         "description": "Profiler med en aldersgrænse ser kun bøger inden for den. Vælg “{rating}”, så alle kan læse og lytte."
       },
       "none": "Ingen: skjul dem for profiler med aldersgrænse"
+    },
+    "allTracks": {
+      "label": "Afspil alle lydspor samtidig",
+      "description": "Blander alle en videos lydspor til ét, som en optagelses spillyd og mikrofon. Titler kan ændre det for sig selv."
     },
     "edit": {
       "title": "Rediger {name}",
@@ -3395,6 +3409,7 @@
     "onlyMoviesEpisodesAndVideos_ba8e30": "Kun film, afsnit og videoer kan afspilles.",
     "onlyMoviesEpisodesAndVideos_cf1ddc": "Kun film, afsnit og videoer kan downloades.",
     "onlyMoviesEpisodesAndVideos_db09eb": "Kun film, afsnit og videoer har fremskridt.",
+    "onlyMoviesEpisodesAndVideos_f52ba6": "Kun film, afsnit og videoer har lydspor.",
     "onlyMoviesShowsAndVideos_7e5e26": "Kun film, serier og videoer kan komme på din liste.",
     "onlyMoviesShowsSeasonsEpisodes_3d2986": "Kun film, serier, sæsoner, afsnit og videoer kan slettes.",
     "onlyShowsHaveMissingEpisodes_f63c82": "Kun serier har manglende afsnit.",
@@ -3469,6 +3484,7 @@
     "sendANewTitleOr_e9f4d0": "Send en ny titel eller et spil fundet online at matche med.",
     "sendAPictureOrFor_a4df0f": "Send et billede, eller for en video det øjeblik, der skal bruges: { \"time\": 12.5 }.",
     "sendEnabledAsTrueOr_acfd2b": "Send `enabled` som true eller false.",
+    "sendPlayalltracksAsTrueFalse_8243ed": "Send `playAllTracks` som true, false eller null for bibliotekets indstilling.",
     "sendTheBackupFileAs_8a8eab": "Send sikkerhedskopien som forespørgslens krop.",
     "sendTheFullListOf_23809f": "Send hele listen af stioversættelser.",
     "sendThePictureAsA_b1e8ba": "Send billedet som et \"file\"-felt i en multipart-formular.",

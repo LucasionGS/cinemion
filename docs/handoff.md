@@ -1067,6 +1067,18 @@ any version**, to be easy to update, and to be able to switch between servers.
 - **Later**: a native video player behind the same bridge would allow Dolby/DTS passthrough (a WebView can't, so the
   server converts that audio); trusting Cinemion's CA instead of each certificate.
 
+### Play all audio tracks
+- For recordings with the sound and a microphone on separate tracks. `ALL_TRACKS` (-1) is a pseudo `audioIndex`: the
+  start request can send it, `PlaybackInfo.audioIndex` reports it, and `audio` lists an "All tracks" option for files
+  with two or more tracks, so any player's track menu (the TV app's too) gets it without changes.
+- Without a picked track the server decides: `MediaItem.playAllTracks` (`null` = library) → `Library.playAllTracks`
+  (off by default; libraries with videos only). Migration `20261210090000-play-all-tracks`. Managers set the title's
+  value on its page ("Audio by default"), `PUT /api/items/:id/play-all-tracks`.
+- `PlaybackDecider` turns it into a converted AAC track with `audio.mix` (stream indexes); the video is still copied
+  when it can be. `TranscodeSession.buildArgs` adds its own `-filter_complex` with `amix=normalize=0` (full volume, not
+  divided by the track count), plus `asplit` per rung with automatic quality.
+- Not covered: offline downloads still take one track.
+
 ## 6. Design decisions
 
 All picks are in `docs/design/decisions.md`, with links to the three mockup artifacts on claude.ai (owner's account).

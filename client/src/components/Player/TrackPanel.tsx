@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Check, Search, X } from "lucide-react";
-import type { PlaybackInfo, QualityPreset } from "@shared/playback.ts";
+import { ALL_TRACKS, type PlaybackInfo, type QualityPreset } from "@shared/playback.ts";
 import useController from "../../lib/useController.ts";
 import { deviceMode } from "../../lib/DeviceMode.ts";
 import cx from "../../lib/cx.ts";
@@ -85,7 +85,13 @@ export default function TrackPanel(props: TrackPanelProps) {
     ];
   }
   else if (panelTab === "audio") {
-    options = info.audio.map((a) => ({ key: String(a.index), label: a.label, detail: a.detail, active: info.audioIndex === a.index, onPick: () => controller.setAudio(a.index) }));
+    options = info.audio.map((a) => ({
+      key: String(a.index),
+      label: a.index === ALL_TRACKS ? t("player.panel.allTracks") : a.label,
+      detail: a.detail,
+      active: info.audioIndex === a.index,
+      onPick: () => controller.setAudio(a.index),
+    }));
   }
   else {
     const height = file?.height ?? null;
@@ -123,7 +129,9 @@ export default function TrackPanel(props: TrackPanelProps) {
     info.video.action === "convert" && info.video.source !== info.video.codec ? `${codec(info.video.source)} → ${codec(info.video.codec)}` : codec(info.video.codec),
     info.video.hdr ? "HDR" : null,
     info.audioStream
-      ? info.audioStream.action === "convert"
+      ? info.audioStream.mixed > 1
+        ? t("player.panel.audioMixed", { tracks: info.audioStream.mixed, to: codec(info.audioStream.codec), channels: channels(info.audioStream.channels) })
+        : info.audioStream.action === "convert"
         ? t("player.panel.audioConverted", { from: codec(info.audioStream.source), to: codec(info.audioStream.codec), channels: channels(info.audioStream.channels) })
         : t("player.panel.audio", { codec: codec(info.audioStream.codec), channels: channels(info.audioStream.channels) })
       : null,

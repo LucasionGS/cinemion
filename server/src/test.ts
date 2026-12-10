@@ -1,5 +1,5 @@
 import type { MediaFileInfo } from "@shared/media.ts";
-import type { DeviceCapabilities, PlaybackSettings } from "@shared/playback.ts";
+import { ALL_TRACKS, type DeviceCapabilities, type PlaybackSettings } from "@shared/playback.ts";
 import NameParser from "./library/NameParser.ts";
 import PlaybackDecider from "./media/PlaybackDecider.ts";
 import Network from "./lib/Network.ts";
@@ -136,6 +136,10 @@ check("text subtitles don't change the stream", decide(file({ subtitles: [{ inde
 check("720p preset scales down", PlaybackDecider.decide(file({}), { capabilities: chrome, quality: "720p", audioIndex: null, subtitleIndex: null, isRemote: false }, settings).video.height, 720);
 check("remote under the limit plays", decide(file({}), { isRemote: true }), ["direct", "copy", "copy"]);
 check("remote over the limit is converted", decide(file({ bitrate: 30_000_000 }), { isRemote: true }), ["transcode", "convert", "copy"]);
+const twoTracks = file({ audio: [...file({}).audio, { index: 2, codec: "opus", channels: 1, language: null, title: "Mic", isDefault: false }] });
+check("all tracks are mixed and converted", decide(twoTracks, { audioIndex: ALL_TRACKS }), ["transcode", "copy", "convert"]);
+check("every track is mixed", PlaybackDecider.decide(twoTracks, { capabilities: chrome, quality: "original", audioIndex: ALL_TRACKS, subtitleIndex: null, isRemote: false }, settings).audio?.mix, [1, 2]);
+check("one track can't be mixed", decide(file({}), { audioIndex: ALL_TRACKS }), ["direct", "copy", "copy"]);
 check("remote bitrate is capped", PlaybackDecider.decide(file({ bitrate: 30_000_000 }), { capabilities: chrome, quality: "original", audioIndex: null, subtitleIndex: null, isRemote: true }, settings).video.bitrate, 8_000_000);
 
 // Automatic quality

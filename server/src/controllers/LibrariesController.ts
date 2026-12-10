@@ -93,7 +93,8 @@ export namespace LibrariesController {
    * @swagger
    * /api/libraries/{id}:
    *   put:
-   *     summary: Rename a library, change its folders, or change a Videos library's rating for unrated videos. Body is an
+   *     summary: Rename a library, change its folders, change a Videos library's rating for unrated videos, or
+   *       whether its videos play every audio track at once. Body is an
    *       `UpdateLibraryRequest`. New folders are checked like new libraries: allowed, and not in another library.
    */
   router.put("/:id", manage, async (c) => {
@@ -109,6 +110,7 @@ export namespace LibrariesController {
       }
       const ratingChanged = body.defaultRating !== undefined && Library.hasDefaultRating(library.type) && Library.verifyDefaultRating(body.defaultRating) !== library.defaultRating;
       if (ratingChanged) library.defaultRating = Library.verifyDefaultRating(body.defaultRating);
+      if (typeof body.playAllTracks === "boolean" && Library.hasVideos(library.type)) library.playAllTracks = body.playAllTracks;
 
       let pathsChanged = false;
       if (body.paths !== undefined) {

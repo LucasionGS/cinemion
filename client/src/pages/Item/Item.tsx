@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ItemDetail, ItemSummary } from "@shared/media.ts";
 import type { MissingEpisode, MissingSeason } from "@shared/upkeep.ts";
+import { ALL_TRACKS } from "@shared/playback.ts";
 import ItemsApi from "../../Api/ItemsApi.ts";
 import { session } from "../../Session.ts";
+import { toasts } from "../../lib/Toasts.ts";
 import LibrariesApi from "../../Api/LibrariesApi.ts";
 import { Link, router } from "../../lib/Router.tsx";
 import { applyAmbient } from "../../lib/ambient.ts";
@@ -119,7 +121,10 @@ function MovieView(props: ViewProps) {
 function Details(props: { item: ItemDetail }) {
   const { item } = props;
   const [fileIndex, setFileIndex] = useState(0);
+  const [playAllTracks, setPlayAllTracks] = useState(item.playAllTracks);
   const file = item.files[fileIndex] ?? item.files[0];
+  const mixable = !!file && file.audio.length > 1;
+  const playAll = mixable && (playAllTracks ?? item.playAllTracksDefault);
   const directors = item.credits.filter((c) => c.kind === "director").map((c) => c.name);
   const writers = item.credits.filter((c) => c.kind === "writer").map((c) => c.name);
 
@@ -151,11 +156,39 @@ function Details(props: { item: ItemDetail }) {
       )}
       {file && file.audio.length > 0 && (
         <Select
-          key={`audio-${file.id}`}
+          key={`audio-${file.id}-${playAll}`}
           label={t("item.details.audio")}
-          options={file.audio.map((a) => ({ value: String(a.index), label: trackLabel(a.language, a.title, channelLabel(a.channels), a.codec) }))}
-          defaultValue={String(file.audio.find((a) => a.isDefault)?.index ?? file.audio[0].index)}
+          options={[
+            ...file.audio.map((a) => ({ value: String(a.index), label: trackLabel(a.language, a.title, channelLabel(a.channels), a.codec) })),
+            ...(mixable ? [{ value: String(ALL_TRACKS), label: t("item.details.allTracks") }] : []),
+          ]}
+          defaultValue={String(playAll ? ALL_TRACKS : file.audio.find((a) => a.isDefault)?.index ?? file.audio[0].index)}
           onChange={(e) => chooseTracks(item.id, { fileId: file.id, audioIndex: Number(e.target.value) })}
+        />
+      )}
+      {mixable && session.can("LIBRARY_MANAGE") && (
+        <Select
+          label={t("item.details.audioDefault")}
+          description={t("item.details.audioDefaultDescription")}
+          value={playAllTracks === null ? "library" : playAllTracks ? "all" : "one"}
+          options={[
+            { value: "library", label: t(item.playAllTracksDefault ? "item.details.audioDefaultLibraryAll" : "item.details.audioDefaultLibraryOne") },
+            { value: "one", label: t("item.details.audioDefaultOne") },
+            { value: "all", label: t("item.details.audioDefaultAll") },
+          ]}
+          onChange={async (e) => {
+            const next = e.target.value === "library" ? null : e.target.value === "all";
+            const before = playAllTracks;
+            setPlayAllTracks(next);
+            // The new default applies to the next play, so drop a track picked under the old one
+            chooseTracks(item.id, { audioIndex: undefined });
+            try {
+              await ItemsApi.setPlayAllTracks(item.id, next);
+            } catch (error) {
+              setPlayAllTracks(before);
+              toasts.error(t("common.couldntSave"), (error as Error).message);
+            }
+          }}
         />
       )}
       {file && file.subtitles.length > 0 && (

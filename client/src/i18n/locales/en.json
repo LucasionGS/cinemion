@@ -427,7 +427,14 @@
       "forced": "Forced",
       "picture": "Picture",
       "mono": "Mono",
-      "stereo": "Stereo"
+      "stereo": "Stereo",
+      "allTracks": "All tracks together",
+      "audioDefault": "Audio by default",
+      "audioDefaultDescription": "For everyone who plays this title.",
+      "audioDefaultLibraryOne": "Library setting (one track)",
+      "audioDefaultLibraryAll": "Library setting (all tracks)",
+      "audioDefaultOne": "One track",
+      "audioDefaultAll": "All tracks together"
     },
     "cast": {
       "title": "Cast & crew",
@@ -664,11 +671,13 @@
       "version": "Version {number}",
       "versionHeight": "Version {number} · {height}p",
       "noAudio": "This file has no other audio tracks.",
+      "allTracks": "All tracks",
       "sectionQuality": "Quality",
       "sectionVersion": "Version",
       "searchOnline": "Search online",
       "audio": "{codec} {channels}",
       "audioConverted": "{from} → {to} {channels}",
+      "audioMixed": "{tracks} tracks mixed → {to} {channels}",
       "bitrate": "{mbps} Mbps",
       "channels": {
         "mono": "mono",
@@ -2453,7 +2462,8 @@
       "scanned": "scanned {ago}",
       "notScanned": "not scanned yet",
       "rated": "rated {rating}",
-      "unrated": "rated unrated"
+      "unrated": "rated unrated",
+      "allTracks": "plays all audio tracks"
     },
     "scanNow": "Scan now",
     "scanFailed": "Couldn't start the scan",
@@ -2568,6 +2578,10 @@
         "description": "Profiles with an age limit only see books rated within it. Pick “{rating}” so everyone can read and listen."
       },
       "none": "None: hide them from age-limited profiles"
+    },
+    "allTracks": {
+      "label": "Play all audio tracks together",
+      "description": "Mixes every audio track of a video into one, like a recording's game sound and microphone. Titles can change this for themselves."
     },
     "edit": {
       "title": "Edit {name}",
@@ -3395,6 +3409,7 @@
     "onlyMoviesEpisodesAndVideos_ba8e30": "Only movies, episodes and videos can be played.",
     "onlyMoviesEpisodesAndVideos_cf1ddc": "Only movies, episodes and videos can be downloaded.",
     "onlyMoviesEpisodesAndVideos_db09eb": "Only movies, episodes and videos have progress.",
+    "onlyMoviesEpisodesAndVideos_f52ba6": "Only movies, episodes and videos have audio tracks.",
     "onlyMoviesShowsAndVideos_7e5e26": "Only movies, shows and videos can go on your list.",
     "onlyMoviesShowsSeasonsEpisodes_3d2986": "Only movies, shows, seasons, episodes and videos can be deleted.",
     "onlyShowsHaveMissingEpisodes_f63c82": "Only shows have missing episodes.",
@@ -3469,6 +3484,7 @@
     "sendANewTitleOr_e9f4d0": "Send a new title, or a game found online to match with.",
     "sendAPictureOrFor_a4df0f": "Send a picture, or for a video the moment to use: { \"time\": 12.5 }.",
     "sendEnabledAsTrueOr_acfd2b": "Send `enabled` as true or false.",
+    "sendPlayalltracksAsTrueFalse_8243ed": "Send `playAllTracks` as true, false, or null for the library's setting.",
     "sendTheBackupFileAs_8a8eab": "Send the backup file as the request body.",
     "sendTheFullListOf_23809f": "Send the full list of path mappings.",
     "sendThePictureAsA_b1e8ba": "Send the picture as a \"file\" field in a multipart form.",

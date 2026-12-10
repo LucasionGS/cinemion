@@ -105,6 +105,13 @@ export namespace ItemsApi {
    * URL of cached artwork, at (at most) `width` pixels wide.
    */
   /**
+   * Whether a movie, episode or video plays every audio track mixed together. `null` goes back to the library's setting.
+   */
+  export function setPlayAllTracks(id: number, playAllTracks: boolean | null) {
+    return BaseApi.PUT<void>(`/items/${id}/play-all-tracks`, { playAllTracks });
+  }
+
+  /**
    * Set a video's or folder's details by hand.
    */
   export function editDetails(id: number, details: EditDetailsRequest) {

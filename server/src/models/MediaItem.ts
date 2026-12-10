@@ -98,6 +98,10 @@ export class MediaItem extends Model<InferAttributes<MediaItem>, InferCreationAt
    */
   declare customArtwork: CreationOptional<boolean>;
   /**
+   * Play every audio track mixed together instead of one at a time. `null` = use the library's setting
+   */
+  declare playAllTracks: CreationOptional<boolean | null>;
+  /**
    * Clips in Clips libraries: where their game came from. `null` for everything else.
    */
   declare clip: CreationOptional<MediaItem.ClipInfo | null>;
@@ -196,6 +200,7 @@ MediaItem.init({
   editedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
   episodeGuide: jsonColumn<MediaItem.EpisodeGuide | null, MediaItem>("episodeGuide", null, true),
   customArtwork: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+  playAllTracks: { type: DataTypes.BOOLEAN, allowNull: true, defaultValue: null },
   clip: jsonColumn<MediaItem.ClipInfo | null, MediaItem>("clip", null, true),
   addedAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
   createdAt: DataTypes.DATE,

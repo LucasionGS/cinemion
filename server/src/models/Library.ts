@@ -21,6 +21,11 @@ export class Library extends Model<InferAttributes<Library>, InferCreationAttrib
    * from age-limited profiles.
    */
   declare defaultRating: CreationOptional<string | null>;
+  /**
+   * Libraries with videos: play every audio track of a file mixed together instead of one at a time, unless a title
+   * says otherwise. For recordings with the sound and a microphone on separate tracks.
+   */
+  declare playAllTracks: CreationOptional<boolean>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 
@@ -89,7 +94,15 @@ export class Library extends Model<InferAttributes<Library>, InferCreationAttrib
     if (!Library.validateType(data.type)) throw new Error(`Unknown library type "${data.type}". Use "movies", "shows", "videos", "music", "audiobooks", "books", "photos" or "clips".`);
     const paths = Library.verifyPaths(data.paths, name);
     const defaultRating = Library.hasDefaultRating(data.type) ? Library.verifyDefaultRating(data.defaultRating) : null;
-    return { name, type: data.type, paths, defaultRating };
+    const playAllTracks = Library.hasVideos(data.type) && data.playAllTracks === true;
+    return { name, type: data.type, paths, defaultRating, playAllTracks };
+  }
+
+  /**
+   * Whether a library of `type` holds videos, which can have several audio tracks.
+   */
+  public static hasVideos(type: LibraryType) {
+    return type === "movies" || type === "shows" || type === "videos" || type === "clips";
   }
 
   /**
@@ -131,6 +144,7 @@ export class Library extends Model<InferAttributes<Library>, InferCreationAttrib
       paths: this.paths,
       lastScannedAt: this.lastScannedAt?.toISOString() ?? null,
       defaultRating: this.defaultRating,
+      playAllTracks: this.playAllTracks,
       ...extra,
     };
   }
@@ -147,6 +161,7 @@ Library.init({
   paths: jsonColumn<string[], Library>("paths", []),
   lastScannedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
   defaultRating: { type: DataTypes.STRING(16), allowNull: true, defaultValue: null },
+  playAllTracks: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   createdAt: DataTypes.DATE,
   updatedAt: DataTypes.DATE,
 }, { sequelize, tableName: "libraries" });
