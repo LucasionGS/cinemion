@@ -1,6 +1,6 @@
 {
   "name": "@cinemion/client",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "exports": "./src/main.tsx",
   "tasks": {
     "dev": "deno run -A npm:vite",
